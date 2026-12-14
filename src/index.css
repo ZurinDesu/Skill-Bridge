@@ -1222,8 +1222,8 @@ body, aside, main, input, select, textarea, button {
   }
 
   /* Keep dashboard metric cards balanced on medium and wide desktops. */
-  main .grid.grid-cols-1.md\\:grid-cols-3,
-  main .grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-4 {
+  main .grid.grid-cols-1.md\:grid-cols-3,
+  main .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-4 {
     align-items: stretch;
   }
   main .grid > * {
