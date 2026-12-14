@@ -1,0 +1,1951 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+/* Tailwind v4 defaults dark: utilities to the OS preference. Bind them to the in-app theme class instead. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------- */
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--color-slate-50);
+  color: var(--color-slate-800);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ------------------------------------------------------------------
+   Dark mode
+   Tailwind v4 reads every colour from a CSS variable, so redefining the
+   scales under .dark re-themes every page (bg-white, text-slate-*,
+   border-*, tinted badges...) without touching component code.
+------------------------------------------------------------------- */
+.dark {
+  color-scheme: dark;
+  --color-slate-50: #0b1120;
+  --color-slate-100: #161e2e;
+  --color-slate-200: #253044;
+  --color-slate-300: #334155;
+  --color-slate-400: #64748b;
+  --color-slate-500: #94a3b8;
+  --color-slate-600: #a8b5c9;
+  --color-slate-700: #cbd5e1;
+  --color-slate-800: #e2e8f0;
+  --color-slate-900: #f1f5f9;
+  --color-slate-950: #f8fafc;
+  --color-indigo-50: #1e1b4b;
+  --color-indigo-100: #312e81;
+  --color-indigo-200: #3730a3;
+  --color-indigo-300: #4338ca;
+  --color-indigo-400: #818cf8;
+  --color-indigo-500: #6366f1;
+  --color-indigo-600: #6366f1;
+  --color-indigo-700: #818cf8;
+  --color-indigo-800: #a5b4fc;
+  --color-indigo-900: #a5b4fc;
+  --color-purple-50: #3b0764;
+  --color-purple-100: #581c87;
+  --color-purple-200: #6b21a8;
+  --color-purple-300: #7e22ce;
+  --color-purple-400: #c084fc;
+  --color-purple-500: #a855f7;
+  --color-purple-600: #a855f7;
+  --color-purple-700: #c084fc;
+  --color-purple-800: #d8b4fe;
+  --color-purple-900: #d8b4fe;
+  --color-green-50: #052e16;
+  --color-green-100: #14532d;
+  --color-green-200: #166534;
+  --color-green-300: #15803d;
+  --color-green-400: #4ade80;
+  --color-green-500: #22c55e;
+  --color-green-600: #22c55e;
+  --color-green-700: #4ade80;
+  --color-green-800: #86efac;
+  --color-green-900: #86efac;
+  --color-emerald-50: #022c22;
+  --color-emerald-100: #064e3b;
+  --color-emerald-200: #065f46;
+  --color-emerald-300: #047857;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #10b981;
+  --color-emerald-700: #34d399;
+  --color-emerald-800: #6ee7b7;
+  --color-emerald-900: #6ee7b7;
+  --color-red-50: #450a0a;
+  --color-red-100: #7f1d1d;
+  --color-red-200: #991b1b;
+  --color-red-300: #b91c1c;
+  --color-red-400: #f87171;
+  --color-red-500: #ef4444;
+  --color-red-600: #ef4444;
+  --color-red-700: #f87171;
+  --color-red-800: #fca5a5;
+  --color-red-900: #fca5a5;
+  --color-amber-50: #451a03;
+  --color-amber-100: #78350f;
+  --color-amber-200: #92400e;
+  --color-amber-300: #b45309;
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #f59e0b;
+  --color-amber-700: #fbbf24;
+  --color-amber-800: #fcd34d;
+  --color-amber-900: #fcd34d;
+  --color-blue-50: #172554;
+  --color-blue-100: #1e3a8a;
+  --color-blue-200: #1e40af;
+  --color-blue-300: #1d4ed8;
+  --color-blue-400: #60a5fa;
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #3b82f6;
+  --color-blue-700: #60a5fa;
+  --color-blue-800: #93c5fd;
+  --color-blue-900: #93c5fd;
+  --color-pink-50: #500724;
+  --color-pink-100: #831843;
+  --color-pink-200: #9d174d;
+  --color-pink-300: #be185d;
+  --color-pink-400: #f472b6;
+  --color-pink-500: #ec4899;
+  --color-pink-600: #ec4899;
+  --color-pink-700: #f472b6;
+  --color-pink-800: #f9a8d4;
+  --color-pink-900: #f9a8d4;
+  --color-orange-50: #431407;
+  --color-orange-100: #7c2d12;
+  --color-orange-200: #9a3412;
+  --color-orange-300: #c2410c;
+  --color-orange-400: #fb923c;
+  --color-orange-500: #f97316;
+  --color-orange-600: #f97316;
+  --color-orange-700: #fb923c;
+  --color-orange-800: #fdba74;
+  --color-orange-900: #fdba74;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: var(--color-slate-400);
+}
+
+.dark select option {
+  background-color: #131b2b;
+  color: #e2e8f0;
+}
+
+/* Surfaces that use plain white. Text/translucent white (e.g. on
+   coloured buttons and hero panels) intentionally stays white. */
+.dark .bg-white {
+  background-color: #131b2b;
+}
+.dark .bg-white\/90 {
+  background-color: rgb(19 27 43 / 0.9);
+}
+.dark .bg-white\/80 {
+  background-color: rgb(19 27 43 / 0.8);
+}
+.dark .border-white {
+  border-color: #131b2b;
+}
+.dark .hover\:bg-white:hover {
+  background-color: #131b2b;
+}
+
+
+
+/* ------------------------------------------------------------------
+   Final dark-mode surface and typography correction
+   Fixes legacy component-layer .card backgrounds (not just .bg-white)
+   and ensures text on the main content area stays white in dark mode.
+------------------------------------------------------------------- */
+.dark .card {
+  background-color: #131b2b !important;
+  color: #ffffff !important;
+  border-color: #334155 !important;
+}
+
+.dark main {
+  color: #ffffff;
+}
+
+.dark main :where(
+  h1, h2, h3, h4, h5, h6,
+  p, span, label, small, strong, em, li,
+  a, th, td, dt, dd, legend, figcaption
+) {
+  color: #ffffff !important;
+}
+
+/* Keep form controls legible while preserving their dark surfaces. */
+.dark main input,
+.dark main textarea,
+.dark main select {
+  color: #ffffff !important;
+  background-color: #131b2b !important;
+  border-color: #475569;
+}
+
+.dark main input::placeholder,
+.dark main textarea::placeholder {
+  color: #cbd5e1 !important;
+  opacity: 1;
+}
+
+/* Smooth theme switch */
+body, aside, main, input, select, textarea, button {
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+/* ------------------------------------------------------------------
+   Reusable building blocks (used by the redesigned screens)
+------------------------------------------------------------------- */
+@layer components {
+  .card {
+    @apply bg-white border border-slate-200 rounded-xl;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed bg-indigo-600 text-white hover:bg-indigo-700;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed border border-slate-300 text-slate-700 bg-white hover:bg-slate-100;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-red-600 hover:bg-red-50;
+  }
+  .field-label {
+    @apply block text-sm font-medium text-slate-700 mb-1;
+  }
+  .field {
+    @apply w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500;
+  }
+  .page-title {
+    @apply text-2xl font-semibold text-slate-900;
+  }
+  .page-subtitle {
+    @apply text-sm text-slate-500 mt-1;
+  }
+}
+
+
+/* ------------------------------------------------------------------
+   Dark-mode coverage for legacy pages and native form controls
+------------------------------------------------------------------- */
+.dark {
+  --color-gray-50: #0b1120;
+  --color-gray-100: #161e2e;
+  --color-gray-200: #253044;
+  --color-gray-300: #334155;
+  --color-gray-400: #64748b;
+  --color-gray-500: #94a3b8;
+  --color-gray-600: #a8b5c9;
+  --color-gray-700: #cbd5e1;
+  --color-gray-800: #e2e8f0;
+  --color-gray-900: #f1f5f9;
+  --color-zinc-50: #0b1120;
+  --color-zinc-100: #161e2e;
+  --color-zinc-200: #253044;
+  --color-zinc-300: #334155;
+  --color-zinc-400: #64748b;
+  --color-zinc-500: #94a3b8;
+  --color-zinc-600: #a8b5c9;
+  --color-zinc-700: #cbd5e1;
+  --color-zinc-800: #e2e8f0;
+  --color-zinc-900: #f1f5f9;
+  --color-neutral-50: #0b1120;
+  --color-neutral-100: #161e2e;
+  --color-neutral-200: #253044;
+  --color-neutral-300: #334155;
+  --color-neutral-400: #64748b;
+  --color-neutral-500: #94a3b8;
+  --color-neutral-600: #a8b5c9;
+  --color-neutral-700: #cbd5e1;
+  --color-neutral-800: #e2e8f0;
+  --color-neutral-900: #f1f5f9;
+  --color-stone-50: #0b1120;
+  --color-stone-100: #161e2e;
+  --color-stone-200: #253044;
+  --color-stone-300: #334155;
+  --color-stone-400: #64748b;
+  --color-stone-500: #94a3b8;
+  --color-stone-600: #a8b5c9;
+  --color-stone-700: #cbd5e1;
+  --color-stone-800: #e2e8f0;
+  --color-stone-900: #f1f5f9;
+  background-color: #0b1120;
+  color: #e2e8f0;
+}
+
+.dark body {
+  background-color: #0b1120;
+  color: #e2e8f0;
+}
+
+/* Explicitly darken common light surfaces used by older screens. */
+.dark .bg-slate-50,
+.dark .bg-gray-50,
+.dark .bg-zinc-50,
+.dark .bg-neutral-50,
+.dark .bg-stone-50 { background-color: #0b1120; }
+
+.dark .bg-slate-100,
+.dark .bg-gray-100,
+.dark .bg-zinc-100,
+.dark .bg-neutral-100,
+.dark .bg-stone-100 { background-color: #161e2e; }
+
+.dark .bg-slate-200,
+.dark .bg-gray-200,
+.dark .bg-zinc-200,
+.dark .bg-neutral-200,
+.dark .bg-stone-200 { background-color: #253044; }
+
+.dark .text-black { color: #f8fafc; }
+.dark .text-gray-900,
+.dark .text-zinc-900,
+.dark .text-neutral-900,
+.dark .text-stone-900 { color: #f1f5f9; }
+.dark .text-gray-800,
+.dark .text-zinc-800,
+.dark .text-neutral-800,
+.dark .text-stone-800 { color: #e2e8f0; }
+.dark .text-gray-700,
+.dark .text-zinc-700,
+.dark .text-neutral-700,
+.dark .text-stone-700 { color: #cbd5e1; }
+.dark .text-gray-600,
+.dark .text-zinc-600,
+.dark .text-neutral-600,
+.dark .text-stone-600 { color: #a8b5c9; }
+.dark .text-gray-500,
+.dark .text-zinc-500,
+.dark .text-neutral-500,
+.dark .text-stone-500 { color: #94a3b8; }
+
+.dark input,
+.dark textarea,
+.dark select {
+  color: #f1f5f9;
+  background-color: #131b2b;
+  border-color: #334155;
+}
+.dark input:disabled,
+.dark textarea:disabled,
+.dark select:disabled {
+  color: #94a3b8;
+  background-color: #161e2e;
+}
+.dark input::placeholder,
+.dark textarea::placeholder { color: #94a3b8; opacity: 1; }
+.dark option { color: #f1f5f9; background: #131b2b; }
+.dark table,
+.dark tr,
+.dark td,
+.dark th { border-color: #253044; }
+.dark hr { border-color: #253044; }
+.dark .shadow-sm,
+.dark .shadow,
+.dark .shadow-md,
+.dark .shadow-lg,
+.dark .shadow-xl,
+.dark .shadow-2xl { --tw-shadow-color: rgb(0 0 0 / 0.35); }
+
+/* Light text remains readable on semantic tinted chips and panels. */
+.dark .bg-amber-50,
+.dark .bg-yellow-50 { background-color: #3b2a0b; }
+.dark .bg-green-50,
+.dark .bg-emerald-50 { background-color: #082c20; }
+.dark .bg-red-50 { background-color: #3a151b; }
+.dark .bg-blue-50 { background-color: #14284a; }
+.dark .bg-purple-50 { background-color: #2a1748; }
+.dark .bg-indigo-50 { background-color: #1e1b4b; }
+
+.dark .border-slate-100,
+.dark .border-gray-100 { border-color: #1e293b; }
+.dark .border-slate-200,
+.dark .border-gray-200 { border-color: #253044; }
+.dark .border-slate-300,
+.dark .border-gray-300 { border-color: #334155; }
+
+
+
+/* Dark-mode styling for reusable secondary action buttons (e.g. Edit). */
+.dark .btn-secondary {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: #475569 !important;
+}
+.dark .btn-secondary:hover:not(:disabled) {
+  background-color: #334155 !important;
+  color: #ffffff !important;
+}
+.dark .btn-secondary:focus-visible {
+  outline: 2px solid #818cf8;
+  outline-offset: 2px;
+}
+
+
+/* ------------------------------------------------------------------
+   Responsive application shell
+   Desktop layout is intentionally unchanged. On narrow screens the
+   sidebar becomes an off-canvas menu and page content uses phone spacing.
+------------------------------------------------------------------- */
+.mobile-sidebar-header,
+.mobile-sidebar-close,
+.mobile-sidebar-backdrop { display: none; }
+
+@media (max-width: 767px) {
+  html, body, #root {
+    width: 100%;
+    min-width: 320px;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+  .mobile-sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 60px;
+    padding: 0 14px;
+    z-index: 60;
+    background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgb(15 23 42 / 0.05);
+  }
+
+  .dark .mobile-sidebar-header {
+    background: #131b2b;
+    border-color: #253044;
+  }
+
+  .mobile-menu-button {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    color: #334155;
+    background: transparent;
+  }
+
+  .dark .mobile-menu-button {
+    color: #e2e8f0;
+    border-color: #334155;
+  }
+
+  .mobile-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: rgb(2 6 23 / 0.55);
+  }
+
+  .app-sidebar {
+    position: fixed !important;
+    z-index: 80;
+    inset: 0 auto 0 0;
+    width: min(82vw, 300px) !important;
+    height: 100dvh !important;
+    min-height: 100dvh;
+    padding-top: 12px !important;
+    transform: translateX(-105%);
+    transition: transform 220ms ease;
+    box-shadow: 12px 0 30px rgb(2 6 23 / 0.16);
+  }
+
+  .app-sidebar.mobile-sidebar-open {
+    transform: translateX(0);
+  }
+
+  .mobile-sidebar-close {
+    display: flex;
+    justify-content: flex-end;
+    margin: -4px -4px 8px;
+  }
+
+  .app-sidebar nav {
+    min-height: 0;
+  }
+
+  /* All authenticated pages share the same flex sidebar + main structure. */
+  .flex.min-h-screen > main {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 76px 16px 24px !important;
+    overflow-x: hidden;
+  }
+
+  .flex.min-h-screen > main > div {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .flex.min-h-screen > main h1 {
+    font-size: clamp(1.45rem, 6vw, 1.9rem);
+    line-height: 1.2;
+  }
+
+  .flex.min-h-screen > main h2 {
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
+
+  .flex.min-h-screen > main .rounded-2xl,
+  .flex.min-h-screen > main .rounded-xl {
+    min-width: 0;
+  }
+
+  .flex.min-h-screen > main .p-6 {
+    padding: 16px;
+  }
+
+  .flex.min-h-screen > main .mb-8 {
+    margin-bottom: 20px;
+  }
+
+  .flex.min-h-screen > main .gap-6 {
+    gap: 14px;
+  }
+
+  /* Admin users: convert the wide desktop table into readable stacked records. */
+  .admin-users-table {
+    overflow: visible !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  .admin-users-table table,
+  .admin-users-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .admin-users-table thead {
+    display: none;
+  }
+
+  .admin-users-table tbody {
+    display: grid;
+    gap: 12px;
+  }
+
+  .admin-users-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 12px;
+    padding: 12px;
+    background: var(--color-white, #fff);
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgb(15 23 42 / 0.04);
+  }
+
+  .dark .admin-users-table tbody tr {
+    background: #131b2b;
+    border-color: #253044;
+  }
+
+  .admin-users-table td {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    padding: 8px 2px !important;
+    border: 0;
+    font-size: 12px;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  .admin-users-table td:first-child,
+  .admin-users-table td:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .admin-users-table td:first-child {
+    padding-bottom: 12px !important;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .dark .admin-users-table td:first-child {
+    border-color: #253044;
+  }
+
+  .admin-users-table td:first-child > div {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .admin-users-table td:first-child p {
+    overflow-wrap: anywhere;
+  }
+
+  .admin-users-table td:nth-child(2)::before,
+  .admin-users-table td:nth-child(3)::before,
+  .admin-users-table td:nth-child(4)::before {
+    content: 'Role';
+    color: #94a3b8;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    margin-right: 7px;
+  }
+  .admin-users-table td:nth-child(3)::before { content: 'Status'; }
+  .admin-users-table td:nth-child(4)::before { content: 'Joined'; }
+
+  .admin-users-table td:last-child {
+    padding-top: 12px !important;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .dark .admin-users-table td:last-child { border-color: #253044; }
+
+  .admin-users-table td:last-child > div {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .admin-users-table td:last-child button {
+    justify-content: center;
+    min-height: 36px;
+    white-space: normal;
+    line-height: 1.25;
+  }
+
+  /* Application summaries become a two-column card instead of a squeezed row. */
+  .admin-application-summary {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start !important;
+    gap: 12px !important;
+    padding: 14px !important;
+  }
+
+  .admin-application-summary > div:first-child,
+  .admin-application-summary > div:nth-child(2) {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .admin-application-summary > div:nth-child(2) {
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .dark .admin-application-summary > div:nth-child(2) {
+    border-color: #253044;
+  }
+
+  .admin-application-summary > div:nth-child(3) {
+    width: auto;
+    text-align: left !important;
+  }
+
+  .admin-application-summary > span {
+    justify-self: start;
+    align-self: center;
+  }
+
+  .admin-application-summary > button {
+    grid-column: 1 / -1;
+    justify-self: end;
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .admin-application-summary .truncate {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  .flex.min-h-screen > main img,
+  .flex.min-h-screen > main video,
+  .flex.min-h-screen > main canvas {
+    max-width: 100%;
+  }
+
+  .flex.min-h-screen > main input,
+  .flex.min-h-screen > main select,
+  .flex.min-h-screen > main textarea {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  /* Keep the floating notification/theme controls inside the phone viewport. */
+  .fixed.top-4.right-6 {
+    top: 10px;
+    right: 10px;
+    z-index: 65;
+  }
+
+  /* Allow long email addresses and titles to wrap, without breaking every word. */
+  .flex.min-h-screen > main :where(p, a, label) {
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+}
+
+@media (max-width: 420px) {
+  .flex.min-h-screen > main {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .flex.min-h-screen > main .grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .flex.min-h-screen > main .flex.items-center.justify-between {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-sidebar { transition: none; }
+}
+
+
+/* Admin detail screens: keep portfolio previews and verification cards
+   inside narrow phone viewports without changing desktop presentation. */
+@media (max-width: 767px) {
+  .admin-portfolio-viewer {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .admin-portfolio-viewer iframe {
+    height: min(68vh, 520px);
+    min-height: 340px;
+  }
+
+  .admin-portfolio-viewer img {
+    max-height: 68vh;
+    object-fit: contain;
+  }
+
+  .admin-verifications-page {
+    overflow-x: hidden;
+  }
+
+  .admin-verifications-heading {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .admin-verifications-heading > div {
+    min-width: 0;
+  }
+
+  .admin-verifications-page > div {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .admin-verifications-page .flex.gap-2.mb-6 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .admin-verifications-page .flex.gap-2.mb-6 button {
+    min-width: 0;
+    padding: 10px 8px;
+    white-space: normal;
+    line-height: 1.25;
+  }
+
+  .admin-verification-card {
+    padding: 14px !important;
+    overflow: hidden;
+  }
+
+  .admin-verification-card-inner {
+    display: grid !important;
+    grid-template-columns: 40px minmax(0, 1fr);
+    align-items: start;
+    gap: 10px !important;
+  }
+
+  .admin-verification-content {
+    width: 100%;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-verification-content :where(p, span, pre, a) {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .admin-verification-content pre {
+    white-space: pre-wrap;
+  }
+
+  .admin-verification-file-link {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-verification-actions {
+    grid-column: 2;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 8px !important;
+    padding-top: 4px;
+  }
+
+  .admin-verification-actions button {
+    min-height: 40px;
+    justify-content: center;
+    white-space: normal;
+  }
+
+  .admin-verification-card .rounded-lg,
+  .admin-verification-card .rounded-xl {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .admin-verifications-page .p-16 {
+    padding: 28px 16px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .admin-verifications-page .flex.gap-2.mb-6 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-verification-card-inner {
+    grid-template-columns: 34px minmax(0, 1fr);
+  }
+}
+
+/* Employer applicant and worker screens: compact, structured phone layouts. */
+.employer-search-box,
+.employer-job-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  color: #64748b;
+}
+.employer-search-box { flex: 1 1 280px; }
+.employer-search-box input,
+.employer-job-filter select {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #334155;
+  font-size: 13px;
+}
+.employer-job-filter { flex: 0 1 240px; }
+.employer-applicant-tools,
+.employer-worker-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.employer-applicant-tools .employer-status-filters { margin-bottom: 0; }
+.employer-status-select { min-width: 112px; }
+.employer-status-select option { background: #fff; color: #334155; }
+.employer-worker-job-header { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.employer-results-count { flex: 0 0 100%; }
+.dark .employer-search-box,
+.dark .employer-job-filter { background: #131b2b; border-color: #334155; color: #94a3b8; }
+.dark .employer-search-box input,
+.dark .employer-job-filter select { color: #e2e8f0; }
+.dark .employer-status-select option { background: #131b2b; color: #e2e8f0; }
+
+@media (max-width: 767px) {
+  .employer-applications-page,
+  .employer-workers-page { padding: 76px 14px 24px !important; overflow-x: hidden; }
+  .employer-applications-content,
+  .employer-workers-page > div { width: 100%; max-width: 100%; min-width: 0; }
+  .employer-page-heading { margin-bottom: 20px !important; align-items: center; }
+  .employer-page-heading h1 { font-size: 23px; line-height: 1.2; }
+  .employer-page-heading p { font-size: 12px; line-height: 1.45; }
+  .employer-applicant-tools,
+  .employer-worker-tools { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 16px; }
+  .employer-search-box,
+  .employer-job-filter { width: 100%; min-height: 46px; }
+  .employer-status-filters { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px !important; }
+  .employer-status-filters button { min-width: 0; padding: 9px 5px !important; font-size: 11px !important; line-height: 1.2; }
+  .employer-status-filters button span { margin-left: 3px !important; }
+  .employer-applicant-list > div { border-radius: 16px !important; }
+  .employer-applicant-summary { display: grid !important; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px !important; align-items: center; padding: 14px !important; }
+  .employer-applicant-summary > div:nth-child(1) { grid-column: 1 / 3; }
+  .employer-applicant-summary > div:nth-child(2) { grid-column: 1 / 3; padding-left: 50px; margin-top: -5px; }
+  .employer-applicant-summary > div:nth-child(3) { grid-column: 3; grid-row: 1; width: auto !important; }
+  .employer-applicant-summary > select { grid-column: 1 / 3; grid-row: 3; width: 100%; min-height: 42px; }
+  .employer-applicant-summary > button { grid-row: 3; min-width: 40px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; }
+  .employer-applicant-summary > button:nth-last-child(2) { grid-column: 3; }
+  .employer-applicant-summary > button:last-child { grid-column: 3; grid-row: 4; justify-self: end; }
+  .employer-applicant-summary > div:nth-child(3) p { font-size: 9px; }
+  .employer-applicant-summary > div:nth-child(3) span { padding: 6px 8px; }
+  .employer-applicant-list .border-t { padding: 14px !important; }
+  .employer-applicant-list iframe { height: 340px !important; }
+  .employer-worker-stats { gap: 9px !important; margin-bottom: 14px !important; }
+  .employer-worker-stats > div { padding: 13px !important; border-radius: 14px !important; }
+  .employer-worker-stats > div p:last-child { font-size: 22px; }
+  .employer-worker-job { border-radius: 16px !important; }
+  .employer-worker-job-header { align-items: flex-start; flex-direction: column; padding: 14px !important; gap: 10px; }
+  .employer-worker-job-header > span { align-self: flex-start; }
+  .employer-worker-item { align-items: flex-start; padding: 14px !important; gap: 11px !important; }
+  .employer-worker-item > div { min-width: 0; }
+  .employer-worker-item p { overflow-wrap: anywhere; }
+  .employer-workers-page .p-10,
+  .employer-applications-page .p-16 { padding: 28px 16px !important; }
+}
+
+@media (max-width: 380px) {
+  .employer-status-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .employer-applicant-summary { grid-template-columns: 36px minmax(0, 1fr) auto; padding: 12px !important; }
+  .employer-applicant-summary > div:nth-child(2) { padding-left: 46px; }
+}
+
+/* Responsive employer talent discovery and job management layouts. */
+.employer-talent-page,
+.employer-jobs-page,
+.employee-mywork-page { min-width: 0; overflow-x: hidden; }
+.employer-talent-page .talent-header,
+.employer-jobs-page .jobs-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.employer-talent-page .talent-card { min-width: 0; }
+.employer-talent-page .talent-profile-modal,
+.employer-jobs-page .job-editor-modal { width: min(100%, 760px); max-height: 92dvh; overflow-y: auto; }
+@media (max-width: 767px) {
+  .employer-talent-page,
+  .employer-jobs-page,
+  .employee-mywork-page { padding: 76px 14px 24px !important; }
+  .employer-talent-page .talent-header,
+  .employer-jobs-page .jobs-header { align-items: flex-start; flex-direction: column; gap: 12px; margin-bottom: 18px !important; }
+  .employer-talent-page .talent-header > div:last-child { align-self: flex-start; font-size: 11px; padding: 8px 10px; }
+  .employer-talent-page .talent-search-tools { display: grid !important; grid-template-columns: minmax(0, 1fr); gap: 9px !important; padding: 12px !important; margin-bottom: 16px !important; }
+  .employer-talent-page .talent-search-tools form { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; gap: 8px !important; min-width: 0; }
+  .employer-talent-page .talent-search-tools form button { padding: 0 13px !important; }
+  .employer-talent-page .talent-search-tools select { width: 100%; }
+  .employer-talent-page .talent-student-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important; }
+  .employer-talent-page .talent-card { padding: 14px !important; gap: 11px !important; }
+  .employer-talent-page .talent-card button { white-space: normal; padding: 9px 10px !important; font-size: 12px; }
+  .employer-talent-page .talent-profile-overlay,
+  .employer-jobs-page .job-editor-overlay { align-items: flex-end !important; padding: 0 !important; }
+  .employer-talent-page .talent-profile-modal,
+  .employer-jobs-page .job-editor-modal { width: 100% !important; max-height: 94dvh !important; border-radius: 22px 22px 0 0 !important; }
+  .employer-talent-page .talent-profile-modal .portfolio-frame { height: 340px !important; }
+  .employer-talent-page .talent-profile-modal .offer-controls { display: grid !important; grid-template-columns: minmax(0, 1fr); }
+  .employer-talent-page .talent-profile-modal .offer-controls button { width: 100%; justify-content: center; }
+  .employer-jobs-page .jobs-header > button { width: 100%; justify-content: center; }
+  .employer-jobs-page .job-list-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .employer-jobs-page .job-editor-modal form { padding: 14px !important; }
+  .employer-jobs-page .job-editor-modal .skill-row { display: grid !important; grid-template-columns: minmax(0, 1fr) auto auto; }
+  .employer-jobs-page .job-editor-modal .job-form-actions { position: sticky; bottom: 0; background: white; padding: 12px 0 2px; }
+  .employee-mywork-page .p-16 { padding: 28px 16px !important; }
+}
+@media (max-width: 767px) {
+  .employer-jobs-page .job-list-grid > div { padding: 14px !important; border-radius: 16px !important; }
+  .employer-jobs-page .job-list-grid > div > div:first-child { align-items: flex-start; gap: 10px !important; }
+  .employer-jobs-page .job-list-grid > div > div:first-child > div:last-child { flex-wrap: wrap; }
+  .employer-jobs-page .job-list-grid .btn-secondary,
+  .employer-jobs-page .job-list-grid .btn-danger { min-height: 38px; justify-content: center; }
+  .employer-jobs-page .job-list-grid > div > div:nth-child(2) { align-items: flex-start; flex-direction: column; gap: 10px !important; }
+  .employer-jobs-page .job-list-grid > div > div:nth-child(2) > div { flex-wrap: wrap; }
+  .employer-jobs-page .job-editor-modal .grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .employer-jobs-page .job-editor-modal .skill-row select { min-width: 0; }
+  .employer-jobs-page .job-editor-modal .skill-row input[type="range"] { width: 76px; }
+  .employer-jobs-page .job-editor-modal .job-form-actions { display: grid !important; grid-template-columns: 1fr 1fr; }
+  .employer-talent-page .talent-profile-modal > div:first-child { padding: 14px !important; gap: 10px; }
+  .employer-talent-page .talent-profile-modal > div:first-child h2 { font-size: 17px; }
+  .employer-talent-page .talent-profile-modal > div:last-child { padding: 14px !important; }
+  .employer-talent-page .talent-profile-modal .offer-controls { align-items: stretch; }
+  .employer-talent-page .talent-profile-modal .offer-controls select { width: 100%; min-width: 0; }
+  .employer-talent-page .talent-profile-modal .portfolio-frame { height: 300px !important; }
+  .employee-mywork-page article { min-width: 0; overflow-wrap: anywhere; }
+}
+
+
+/* Component-specific theme fixes: employer worker profile, notifications,
+   and a deliberately white certificate document. */
+.dark .worker-profile-modal {
+  background-color: #131b2b !important;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+}
+.dark .worker-profile-modal :where(h1,h2,h3,h4,p,span,label,strong,small) {
+  color: #e2e8f0;
+}
+.dark .worker-profile-header {
+  background-color: rgb(19 27 43 / .96) !important;
+  border-color: #334155 !important;
+}
+.dark .worker-profile-modal .bg-slate-50 {
+  background-color: #1e293b !important;
+}
+.dark .worker-profile-modal .border-slate-100,
+.dark .worker-profile-modal .border-slate-200 {
+  border-color: #334155 !important;
+}
+.dark .worker-profile-modal .text-slate-400 { color: #94a3b8 !important; }
+.dark .worker-profile-modal .text-slate-500,
+.dark .worker-profile-modal .text-slate-600 { color: #cbd5e1 !important; }
+.dark .worker-profile-modal input,
+.dark .worker-profile-modal textarea {
+  background-color: #0f172a !important;
+  color: #f1f5f9 !important;
+  border-color: #475569 !important;
+}
+.dark .worker-profile-modal input::placeholder,
+.dark .worker-profile-modal textarea::placeholder { color: #94a3b8 !important; }
+.dark .worker-profile-modal button:hover { background-color: #334155; }
+
+.dark .notification-dropdown {
+  background-color: #131b2b !important;
+  border-color: #334155 !important;
+}
+.dark .notification-dropdown header {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+.dark .notification-dropdown button {
+  color: #e2e8f0;
+}
+.dark .notification-dropdown button:hover {
+  background-color: #253044;
+}
+.dark .notification-dropdown button.bg-indigo-50\/70 {
+  background-color: rgb(49 46 129 / .35) !important;
+}
+.dark .notification-dropdown p { color: #cbd5e1; }
+.dark .notification-dropdown h3 { color: #f8fafc; }
+
+/* Certificate artwork is a document, not an application surface:
+   preserve its white paper and original ink colours in either theme. */
+.dark .certificate-preview,
+.dark .certificate-paper {
+  background-color: #ffffff !important;
+}
+.dark .certificate-paper {
+  color: #1e293b !important;
+  border-color: #312e81 !important;
+}
+.dark .certificate-paper :where(h1,h2,h3,p,span) {
+  color: inherit;
+}
+.dark .certificate-paper h1 { color: #312e81 !important; }
+.dark .certificate-paper h2 { color: #1e293b !important; }
+.dark .certificate-paper h3 { color: #4338ca !important; }
+.dark .certificate-paper p { color: #64748b !important; }
+.dark .certificate-paper .text-slate-800 { color: #1e293b !important; }
+.dark .certificate-paper .text-slate-600 { color: #475569 !important; }
+.dark .certificate-paper .text-slate-500 { color: #64748b !important; }
+.dark .certificate-paper .bg-amber-50 { background-color: #fffbeb !important; }
+.dark .certificate-paper .text-amber-700 { color: #b45309 !important; }
+.dark .certificate-paper .text-amber-600 { color: #d97706 !important; }
+
+@media (max-width: 767px) {
+  /* Anchor the notification panel to the viewport so it cannot extend
+     beyond the phone screen or be clipped by the floating top bar. */
+  .notification-dropdown {
+    position: fixed !important;
+    top: 58px !important;
+    right: 8px !important;
+    left: auto !important;
+    margin-top: 0 !important;
+    width: min(400px, calc(100vw - 16px)) !important;
+    max-width: calc(100vw - 16px) !important;
+    max-height: calc(100dvh - 76px) !important;
+    border-radius: 16px !important;
+  }
+  .notification-dropdown > div:last-child {
+    max-height: calc(100dvh - 150px) !important;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .notification-dropdown header {
+    align-items: flex-start;
+    gap: 8px !important;
+    padding: 12px !important;
+  }
+  .notification-dropdown header > div:last-child {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px !important;
+  }
+  .notification-dropdown header button {
+    white-space: nowrap;
+    font-size: 11px;
+  }
+  .notification-dropdown > div:last-child > button {
+    padding: 12px !important;
+  }
+  .worker-profile-modal {
+    width: 100% !important;
+    max-width: 100vw !important;
+    max-height: 94dvh !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+  }
+}
+
+
+/* ------------------------------------------------------------------
+   Desktop layout hardening — shared by Student, Employer and Admin.
+   The floating utility bar now has its own reserved vertical space;
+   content columns and cards are allowed to shrink instead of colliding.
+------------------------------------------------------------------- */
+@media (min-width: 768px) {
+  html, body, #root { min-height: 100%; }
+  body { overflow-x: hidden; }
+
+  .app-sidebar {
+    flex: 0 0 248px !important;
+    width: 248px !important;
+    min-width: 248px !important;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    z-index: 30;
+    overflow: hidden;
+    padding: 24px 16px !important;
+  }
+  .app-sidebar nav {
+    min-height: 0;
+    overscroll-behavior: contain;
+    padding-right: 2px;
+  }
+  .app-sidebar nav a {
+    min-height: 44px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  /* Every authenticated page shares the same safe content column. */
+  .min-h-screen > main,
+  .min-h-screen > .flex-1 {
+    flex: 1 1 0%;
+    min-width: 0 !important;
+    max-width: calc(100vw - 248px);
+    padding: 104px clamp(24px, 3vw, 48px) 40px !important;
+    overflow-x: clip;
+    overflow-y: auto;
+  }
+  .min-h-screen > main > div,
+  .min-h-screen > .flex-1 > div {
+    width: 100%;
+    max-width: 1440px;
+    min-width: 0;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Do not let the fixed utility controls cover page headings/actions. */
+  .fixed.top-4.right-6,
+  .fixed.top-4.right-6.z-50 {
+    top: 18px !important;
+    right: clamp(24px, 3vw, 48px) !important;
+    z-index: 60 !important;
+    min-height: 48px;
+    max-width: calc(100vw - 280px);
+  }
+
+  /* Prevent long titles, buttons, filters and data rows from colliding. */
+  main :where(.flex.items-center.justify-between,
+              .flex.items-end.justify-between) {
+    flex-wrap: wrap;
+    row-gap: 14px;
+    min-width: 0;
+  }
+  main :where(.grid) {
+    min-width: 0;
+  }
+  main :where(.grid > *, .flex > *) {
+    min-width: 0;
+  }
+  main :where(h1, h2, h3, p, span, a, label, button) {
+    overflow-wrap: anywhere;
+  }
+  main :where(button, a[role="button"]) {
+    max-width: 100%;
+  }
+  main :where(input, select, textarea) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  main :where(table) {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  main :where(.overflow-x-auto) {
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+  }
+
+  /* Keep dashboard metric cards balanced on medium and wide desktops. */
+  main .grid.grid-cols-1.md\\:grid-cols-3,
+  main .grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-4 {
+    align-items: stretch;
+  }
+  main .grid > * {
+    min-height: 0;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .app-sidebar {
+    flex-basis: 220px !important;
+    width: 220px !important;
+    min-width: 220px !important;
+  }
+  .min-h-screen > main,
+  .min-h-screen > .flex-1 {
+    max-width: calc(100vw - 220px);
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+  .fixed.top-4.right-6,
+  .fixed.top-4.right-6.z-50 {
+    max-width: calc(100vw - 250px);
+  }
+}
+
+/* Respect existing phone/tablet layouts; this layer only targets desktop. */
+
+
+/* Compact authenticated desktop header: controls sit in a real header row,
+   not as floating buttons over page content. */
+@media (min-width: 768px) {
+  .app-topbar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 248px;
+    z-index: 50;
+    height: 72px;
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 clamp(24px, 3vw, 48px);
+    background: rgb(255 255 255 / 0.94);
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 2px 10px rgb(15 23 42 / 0.035);
+    backdrop-filter: blur(14px);
+  }
+  .dark .app-topbar {
+    background: rgb(11 17 32 / 0.94);
+    border-bottom-color: #253044;
+    box-shadow: 0 2px 10px rgb(0 0 0 / 0.14);
+  }
+  .app-topbar > div {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgb(15 23 42 / 0.06);
+  }
+  .dark .app-topbar > div {
+    background: #131b2b;
+    border-color: #334155;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.16);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .app-topbar { left: 220px; }
+}
+
+@media (max-width: 767px) {
+  /* Keep the already-established compact phone controls unchanged. */
+  .app-topbar {
+    position: fixed;
+    top: 8px;
+    right: 10px;
+    left: auto;
+    z-index: 65;
+    width: auto;
+    height: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 0 4px;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgb(15 23 42 / 0.08);
+  }
+  .dark .app-topbar {
+    background: #131b2b;
+    border-color: #334155;
+  }
+}
+
+
+/* SkillBridge shared utility controls: always keep the bell and theme toggle
+   in one horizontal, vertically centered control group. */
+.app-topbar > div {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  white-space: nowrap;
+}
+.app-topbar .notification-bell,
+.app-topbar .theme-toggle-button {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+}
+.app-topbar .notification-bell > button {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+}
+.app-topbar .theme-toggle-button {
+  padding: 0 !important;
+  line-height: 1;
+}
+.app-topbar .theme-toggle-button svg,
+.app-topbar .notification-bell > button svg {
+  display: block;
+  flex: 0 0 auto;
+  color: #334155 !important;
+}
+
+/* Keep both utility icons clearly visible in either color theme. */
+.dark .app-topbar .theme-toggle-button svg,
+.dark .app-topbar .notification-bell > button svg {
+  color: #e2e8f0 !important;
+}
+.app-topbar .theme-toggle-button,
+.app-topbar .notification-bell > button {
+  color: #334155 !important;
+}
+.dark .app-topbar .theme-toggle-button,
+.dark .app-topbar .notification-bell > button {
+  color: #e2e8f0 !important;
+}
+
+/* Skill Development title icon uses a true square icon well so it remains
+   centered beside a wrapping title/description on narrow screens. */
+.student-page-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.student-page-heading-icon {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+.student-page-heading > div:last-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.student-page-heading h1 {
+  margin: 0;
+  line-height: 1.2;
+}
+.student-page-heading p {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Bring the student dashboard and learning pages into the same polished
+   card language as the employer workspace without changing their data flow. */
+.student-dashboard-page main > div,
+.student-skill-development-page main > div {
+  min-width: 0;
+}
+.student-dashboard-page main .grid > *,
+.student-skill-development-page main .grid > * {
+  min-width: 0;
+}
+.student-dashboard-page main .bg-white.rounded-2xl,
+.student-skill-development-page main .bg-white.rounded-2xl {
+  border-radius: 18px;
+  box-shadow: 0 3px 14px rgb(15 23 42 / 0.035);
+}
+.dark .student-dashboard-page main .bg-white.rounded-2xl,
+.dark .student-skill-development-page main .bg-white.rounded-2xl {
+  box-shadow: 0 3px 16px rgb(0 0 0 / 0.12);
+}
+
+@media (max-width: 767px) {
+  .app-topbar {
+    top: 9px !important;
+    right: 10px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    padding: 2px 5px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .app-topbar > div {
+    height: 34px;
+    padding: 0 2px !important;
+    gap: 3px !important;
+  }
+  .app-topbar .notification-bell,
+  .app-topbar .theme-toggle-button,
+  .app-topbar .notification-bell > button {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+    min-width: 34px;
+  }
+  .app-topbar .notification-bell > button svg,
+  .app-topbar .theme-toggle-button svg {
+    width: 19px;
+    height: 19px;
+  }
+  .student-page-heading {
+    align-items: flex-start;
+    gap: 11px;
+    margin-bottom: 22px !important;
+  }
+  .student-page-heading-icon {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+    border-radius: 12px;
+    margin-top: 2px;
+  }
+  .student-page-heading-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+  .student-page-heading h1 {
+    font-size: 23px !important;
+    line-height: 1.2 !important;
+  }
+  .student-page-heading p {
+    margin-top: 5px !important;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+}
+
+
+/* Desktop notification panel: anchor below the fixed utility bar so the
+   heading/actions never render above the viewport or get clipped. */
+@media (min-width: 768px) {
+  .app-topbar {
+    z-index: 1000;
+  }
+
+  .app-topbar .notification-dropdown {
+    position: fixed !important;
+    top: 80px !important;
+    right: clamp(24px, 3vw, 48px) !important;
+    left: auto !important;
+    width: min(24rem, calc(100vw - 2rem)) !important;
+    max-height: calc(100dvh - 96px) !important;
+    margin-top: 0 !important;
+    display: flex;
+    flex-direction: column;
+    z-index: 1100 !important;
+  }
+
+  .app-topbar .notification-dropdown > header {
+    flex: 0 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .app-topbar .notification-dropdown > div {
+    min-height: 0;
+    max-height: none !important;
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+
+/* Admin edit-user modal: stable viewport sizing and independent scrolling. */
+.admin-user-edit-overlay {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.admin-user-edit-modal {
+  margin: auto;
+  min-height: 0;
+}
+.admin-user-edit-modal > div:first-child {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.admin-user-edit-modal > div:last-child {
+  min-height: 0;
+}
+.dark .admin-user-edit-modal {
+  background: #131b2b;
+}
+.dark .admin-user-edit-modal > div:first-child {
+  background: #131b2b;
+  border-color: #253044;
+}
+.dark .admin-user-edit-modal label {
+  color: #e2e8f0;
+}
+.dark .admin-user-edit-modal input,
+.dark .admin-user-edit-modal select,
+.dark .admin-user-edit-modal textarea {
+  background: #0f172a;
+  color: #f8fafc;
+  border-color: #334155;
+}
+@media (max-width: 767px) {
+  .admin-user-edit-overlay {
+    align-items: flex-end;
+    padding: 12px;
+  }
+  .admin-user-edit-modal {
+    width: 100%;
+    max-height: 90dvh;
+    border-radius: 18px;
+  }
+}
+
+
+/* Final admin edit modal polish:
+   the dialog is the visual focus; the entire application chrome is dimmed
+   uniformly and cannot sit above or cut through the dialog. */
+@media (min-width: 768px) {
+  .app-topbar {
+    z-index: 50 !important;
+  }
+}
+
+.admin-user-edit-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 24px !important;
+  overflow: auto !important;
+  background: rgba(15, 23, 42, 0.72) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.admin-user-edit-modal {
+  position: relative !important;
+  z-index: 10000 !important;
+  width: min(640px, calc(100vw - 48px)) !important;
+  max-width: 640px !important;
+  max-height: min(88dvh, 780px) !important;
+  min-height: 0 !important;
+  margin: auto !important;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 18px !important;
+  box-shadow: 0 24px 80px rgba(2, 6, 23, 0.38) !important;
+  overflow: hidden !important;
+}
+
+.admin-user-edit-modal > div:first-child {
+  position: relative !important;
+  top: auto !important;
+  flex: 0 0 auto !important;
+  padding: 16px 20px !important;
+  background: #fff !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.admin-user-edit-modal > div:first-child h2 {
+  font-size: 18px !important;
+  line-height: 1.25 !important;
+}
+
+.admin-user-edit-modal > div:nth-child(2) {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  padding: 20px !important;
+  padding-bottom: 12px !important;
+  scrollbar-gutter: stable;
+}
+
+.admin-user-edit-modal .grid {
+  column-gap: 16px !important;
+  row-gap: 14px !important;
+}
+
+.admin-user-edit-modal input,
+.admin-user-edit-modal select {
+  min-height: 42px;
+}
+
+.admin-user-edit-modal textarea {
+  min-height: 88px;
+}
+
+.admin-user-edit-modal > div:nth-child(2) > .flex.gap-3.pt-4 {
+  position: sticky !important;
+  bottom: -12px !important;
+  z-index: 3 !important;
+  margin: 8px -20px 0 !important;
+  padding: 14px 20px 16px !important;
+  background: #fff !important;
+  border-top: 1px solid #e2e8f0 !important;
+  box-shadow: 0 -8px 18px rgba(15, 23, 42, 0.045);
+}
+
+.dark .admin-user-edit-modal {
+  background: #131b2b !important;
+  border-color: #334155 !important;
+}
+
+.dark .admin-user-edit-modal > div:first-child,
+.dark .admin-user-edit-modal > div:nth-child(2) > .flex.gap-3.pt-4 {
+  background: #131b2b !important;
+  border-color: #334155 !important;
+}
+
+@media (max-width: 767px) {
+  .admin-user-edit-overlay {
+    align-items: center !important;
+    padding: 12px !important;
+    background: rgba(15, 23, 42, 0.72) !important;
+  }
+  .admin-user-edit-modal {
+    width: calc(100vw - 24px) !important;
+    max-width: 560px !important;
+    max-height: 90dvh !important;
+    border-radius: 16px !important;
+  }
+  .admin-user-edit-modal > div:first-child {
+    padding: 14px 16px !important;
+  }
+  .admin-user-edit-modal > div:nth-child(2) {
+    padding: 16px !important;
+  }
+  .admin-user-edit-modal > div:nth-child(2) > .flex.gap-3.pt-4 {
+    margin-left: -16px !important;
+    margin-right: -16px !important;
+    padding: 12px 16px 14px !important;
+  }
+}
+
+/* Public information pages and polished authentication surfaces */
+.public-info-page { animation: publicPageIn .38s ease both; }
+.public-info-card { animation: publicCardIn .48s cubic-bezier(.2,.75,.25,1) both; }
+@keyframes publicPageIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes publicCardIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.info-copy h2 { color: #1e293b; font-size: 1.05rem; font-weight: 700; margin-bottom: .45rem; }
+.info-copy p { color: #64748b; font-size: .925rem; line-height: 1.75; }
+.dark .info-copy h2 { color: #f1f5f9; }
+.dark .info-copy p { color: #cbd5e1; }
+.public-theme-toggle .theme-toggle-button { border: 0; box-shadow: none; background: transparent; }
+.public-theme-toggle .theme-toggle-button:hover { background: rgb(148 163 184 / .15); }
+.auth-form-card { position: relative; isolation: isolate; }
+.auth-form-side { min-height: 100vh; }
+.auth-form-card input { min-height: 3.1rem; }
+@media (max-width: 1023px) {
+  .auth-form-side { min-height: 100vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .public-info-page, .public-info-card { animation: none; }
+}
+
+/* Auth consent links: brief highlight on hover/focus without distracting from the form. */
+.legal-link { display: inline-block; border-radius: .25rem; transition: color .18s ease, background-color .18s ease, box-shadow .18s ease; }
+.legal-link:hover, .legal-link:focus-visible { color: #4338ca; background: rgb(99 102 241 / .10); box-shadow: 0 0 0 4px rgb(99 102 241 / .10); outline: none; animation: legalLinkFlash .55s ease; }
+@keyframes legalLinkFlash { 0% { background: transparent; } 45% { background: rgb(99 102 241 / .18); } 100% { background: rgb(99 102 241 / .10); } }
+.dark .legal-link:hover, .dark .legal-link:focus-visible { color: #c7d2fe; background: rgb(129 140 248 / .16); box-shadow: 0 0 0 4px rgb(129 140 248 / .10); }
+@media (prefers-reduced-motion: reduce) { .legal-link:hover, .legal-link:focus-visible { animation: none; } }
+
+
+/* Compact authentication layout: narrow cards with a scrollable form pane. */
+.auth-form-side {
+  height: 100dvh;
+  min-height: 100dvh;
+  max-height: 100dvh;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  align-items: stretch !important;
+  justify-content: center;
+  padding: 1.25rem !important;
+  scrollbar-gutter: stable;
+}
+.auth-form-card {
+  width: min(100%, 32rem) !important;
+  max-width: 32rem !important;
+  padding: 1.25rem 1.5rem !important;
+  margin: auto !important;
+  border-radius: 1.25rem !important;
+  flex: 0 0 auto;
+}
+.auth-form-card input:not([type="checkbox"]) {
+  min-height: 2.7rem;
+}
+.auth-form-card .auth-consent-row {
+  margin: .1rem 0 .15rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.auth-consent-row input[type="checkbox"] {
+  appearance: auto;
+  width: 1rem;
+  height: 1rem;
+  min-height: 1rem !important;
+  margin: 0;
+  flex: 0 0 1rem;
+  vertical-align: middle;
+}
+.auth-consent-row span {
+  display: block;
+  min-width: 0;
+}
+@media (max-width: 1023px) {
+  .auth-form-side {
+    height: 100dvh;
+    min-height: 100dvh;
+    max-height: 100dvh;
+    padding: 1rem !important;
+  }
+  .auth-form-card {
+    width: min(100%, 31rem) !important;
+    max-width: 31rem !important;
+  }
+}
+@media (max-width: 640px) {
+  .auth-form-side {
+    padding: .75rem !important;
+  }
+  .auth-form-card {
+    width: 100% !important;
+    max-width: 27rem !important;
+    padding: 1.1rem !important;
+    border-radius: 1rem !important;
+  }
+}
+
+
+/* Notification panel: header stays put, the list scrolls vertically and evenly. */
+.notification-list {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+  scroll-behavior: smooth;
+}
+.notification-list::-webkit-scrollbar { width: 6px; }
+.notification-list::-webkit-scrollbar-track { background: transparent; }
+.notification-list::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+.dark .notification-list { scrollbar-color: #475569 transparent; }
+.dark .notification-list::-webkit-scrollbar-thumb { background: #475569; }
+
+
+/* Role-specific subscription teaser in the authenticated top bar.
+   This is intentionally a non-interactive preview for a future release. */
+.app-topbar .app-topbar-actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 12px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.app-topbar .upgrade-preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  max-width: min(420px, 58vw);
+  padding: 7px 12px;
+  border: 1px solid #c7d2fe;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #eef2ff, #ffffff);
+  color: #3730a3;
+  white-space: nowrap;
+  opacity: .96;
+}
+.dark .app-topbar .upgrade-preview {
+  border-color: #4338a3;
+  background: linear-gradient(110deg, #1e1b4b, #172033);
+  color: #c7d2fe;
+}
+.app-topbar .upgrade-preview-employer {
+  border-color: #a5f3fc;
+  background: linear-gradient(110deg, #ecfeff, #ffffff);
+  color: #155e75;
+}
+.dark .app-topbar .upgrade-preview-employer {
+  border-color: #155e75;
+  background: linear-gradient(110deg, #083344, #172033);
+  color: #a5f3fc;
+}
+.app-topbar .upgrade-preview-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: rgb(99 102 241 / .12);
+}
+.app-topbar .upgrade-preview-employer .upgrade-preview-icon {
+  background: rgb(6 182 212 / .13);
+}
+.app-topbar .upgrade-preview-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+.app-topbar .upgrade-preview-title {
+  font-size: 12px;
+  font-weight: 750;
+}
+.app-topbar .upgrade-preview-subtitle {
+  margin-top: 3px;
+  font-size: 10px;
+  opacity: .78;
+}
+.app-topbar .upgrade-preview-coming {
+  margin-left: 2px;
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: rgb(99 102 241 / .12);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: .02em;
+}
+.app-topbar .upgrade-preview-employer .upgrade-preview-coming {
+  background: rgb(6 182 212 / .13);
+}
+.app-topbar .app-topbar-notifications {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 6px 8px !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 999px !important;
+  background: #fff !important;
+  box-shadow: 0 2px 8px rgb(15 23 42 / .06) !important;
+}
+.dark .app-topbar .app-topbar-notifications {
+  border-color: #334155 !important;
+  background: #131b2b !important;
+  box-shadow: 0 2px 8px rgb(0 0 0 / .16) !important;
+}
+@media (max-width: 767px) {
+  .app-topbar .app-topbar-actions { gap: 6px !important; }
+  .app-topbar .upgrade-preview {
+    min-height: 38px;
+    max-width: min(245px, calc(100vw - 105px));
+    gap: 6px;
+    padding: 4px 7px;
+    border-radius: 11px;
+  }
+  .app-topbar .upgrade-preview-icon {
+    flex-basis: 25px;
+    width: 25px;
+    height: 25px;
+  }
+  .app-topbar .upgrade-preview-title { font-size: 10px; }
+  .app-topbar .upgrade-preview-subtitle { display: none; }
+  .app-topbar .upgrade-preview-coming {
+    font-size: 8px;
+    padding: 3px 5px;
+  }
+  .app-topbar .app-topbar-notifications {
+    height: 34px;
+    padding: 0 2px !important;
+  }
+}
+
+
+/* Settings menu: use explicit high-contrast colors in dark mode.
+   The global slate palette is tuned for surfaces, so slate-300 is too dark
+   for text in this component. */
+.dark .settings-menu-trigger {
+  color: #e2e8f0 !important;
+}
+.dark .settings-menu-panel a,
+.dark .settings-menu-panel button {
+  color: #e2e8f0;
+}
+.dark .settings-menu-panel button:disabled {
+  color: #a8b5c9;
+  opacity: 1;
+}
+.dark .settings-menu-panel p {
+  color: #cbd5e1;
+}
+.dark .settings-menu-panel {
+  border-color: #475569;
+}
+.dark .settings-menu-panel button:hover,
+.dark .settings-menu-panel a:hover {
+  color: #ffffff;
+}
