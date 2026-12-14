@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { NavLink } from 'react-router-dom';
 import {
   Settings, ChevronDown, User, Moon, Sun, Bell, BellOff,
-  KeyRound, Eye, EyeOff, CheckCircle2, AlertCircle,
+  KeyRound, CheckCircle2, AlertCircle,
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { supabase } from '../lib/supabaseClient';

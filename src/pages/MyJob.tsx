@@ -20,7 +20,7 @@ export function MyJob() {
   const [past, setPast] = useState<PastJob[]>([]);
   const [loading, setLoading] = useState(true);
   const [notice, setNotice] = useState('');
-  const [pageError, setPageError] = useState('');
+  const [pageError] = useState('');
   const [search, setSearch] = useState('');
   const [employmentFilter, setEmploymentFilter] = useState('All');
   const visibleRows = rows.filter((r) => { const q = search.trim().toLowerCase(); return (employmentFilter === 'All' || r.jobs?.type === employmentFilter) && (!q || [r.jobs?.title, r.jobs?.company, r.jobs?.location, r.jobs?.workplace_address, r.jobs?.type, r.employer?.full_name, r.employer?.email].some((v) => String(v || '').toLowerCase().includes(q))); });

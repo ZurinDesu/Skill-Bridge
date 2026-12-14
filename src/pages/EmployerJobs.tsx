@@ -431,8 +431,8 @@ export function EmployerJobs() {
                         aria-label="Salary currency"
                       >
                         {[
-                          ('PHP', '₱'),
-                          ('USD', '$'),
+                          ['PHP', '₱'],
+                          ['USD', '$'],
                         ].map(([code, symbol]) => (
                           <option key={code} value={symbol}>{symbol} — {code}</option>
                         ))}

@@ -31,7 +31,7 @@ export function Profile() {
   const [experience, setExperience] = useState('');
   const [availability, setAvailability] = useState('');
   const [portfolioName, setPortfolioName] = useState<string | null>(null);
-  const [portfolioText, setPortfolioText] = useState<string | null>(null);
+  const [, setPortfolioText] = useState<string | null>(null);
   const [portfolioUrl, setPortfolioUrl] = useState<string | null>(null); // Added to track the URL
   const [showPortfolio, setShowPortfolio] = useState(false);
 
